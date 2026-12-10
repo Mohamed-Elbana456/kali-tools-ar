@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>theharvester — جمع إيميلات وسبدومينات من مصادر عامة</title>
+<meta name="description" content="جمع إيميلات وسبدومينات من مصادر عامة">
+<link rel="stylesheet" href="../assets/catalog.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="logo">K</span> كالي لينكس بالعربي</a>
+    <nav class="nav"><a href="../../index.html">الرئيسية</a><a href="../index.html">الكتالوج</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">الرئيسية</a> / <a href="../index.html">الكتالوج</a> / <a href="../cat-info.html">جمع المعلومات</a> / <b>theharvester</b></nav>
+<h1 class="tool-h">theharvester</h1>
+<p class="sub">جمع إيميلات وسبدومينات من مصادر عامة</p>
+<div class="statusbox ok"><b>شغال على الموبايل</b><p>الحزمة موجودة لـ arm64 في مستودع كالي وأوامرها من سطر الأوامر، فبتشتغل جوه كالي chroot على NetHunter.</p></div>
+<section class="blk"><h2>بتعمل إيه</h2>
+<p>جمع إيميلات وسبدومينات من مصادر عامة.</p>
+<p class="official"><span>الوصف الرسمي من كالي:</span> Tool for gathering e-mail accounts and subdomain names from public sources</p>
+</section>
+<section class="blk"><h2>التثبيت</h2><p class="lbl">على كالي chroot جوه NetHunter (nethunter -r):</p><div class="cmd"><pre><code>sudo apt update
+sudo apt install -y theharvester</code><button class="copy" type="button">نسخ</button></div></section>
+<section class="blk"><h2>الأوامر</h2>
+<p class="lbl">الأوامر دي من التوثيق الرسمي للأداة على موقع كالي، وكل أمر ليه زر نسخ لوحده.</p>
+<div class="cmdwrap"><div class="cmd"><pre><code>theHarvester -d kali.org -l 500 -b duckduckgo</code><button class="copy" type="button">نسخ</button></div><p class="cap">Search from email addresses from a domain (-d kali.org), limiting the results to 500 (-l 500), using DuckDuckGo (-b duckduckgo):</p></div><div class="cmdwrap"><div class="cmd"><pre><code>restfulHarvest -h</code><button class="copy" type="button">نسخ</button></div></div><div class="cmdwrap"><div class="cmd"><pre><code>theHarvester -h</code><button class="copy" type="button">نسخ</button></div></div><div class="cmdwrap"><div class="cmd"><pre><code>theharvester -h</code><button class="copy" type="button">نسخ</button></div></div>
+</section>
+<section class="blk"><h2>على الكمبيوتر / المعمل</h2><p>نفس الأمر شغال على كالي عادي على الكمبيوتر (VM أو لاب) من غير أي تعديل.</p></section>
+<section class="blk"><h2>معمل التجربة</h2><p>جهازك (127.0.0.1)، أو شبكة بيتك، أو جهاز في معمل تدريب زي TryHackMe أو HackTheBox.</p></section>
+<section class="blk"><h2>معلومات الأداة</h2><dl class="meta">
+<dt>الحزمة</dt><dd><code>theharvester</code></dd>
+<dt>الإصدار في كالي</dt><dd>4.11.1</dd>
+<dt>الحالة على الموبايل</dt><dd>شغال على الموبايل</dd>
+<dt>تصنيف كالي الرسمي</dt><dd>Network Information</dd><dt>ميتاباكدجات</dt><dd>kali-tools-information-gathering، kali-tools-vulnerability</dd>
+<dt>صفحة كالي</dt><dd><a href="https://www.kali.org/tools/theharvester/" target="_blank" rel="noopener">kali.org/tools/theharvester/</a></dd>
+</dl></section>
+<p class="back"><a href="../cat-info.html">← كل أدوات جمع المعلومات</a></p>
+</main>
+<footer class="foot"><div class="wrap">
+<p>كل الأوامر هنا تتجرب على <strong>جهازك أنت</strong> أو <strong>شبكة بيتك</strong> أو <strong>معمل تدريب</strong>. أي جهاز أو شبكة أو موقع مش بتاعك ومن غير إذن مكتوب: ممنوع قانونياً.</p>
+<p class="src">المصدر: موقع كالي الرسمي (kali.org/tools) وحزم مستودع kali-rolling لـ arm64 وamd64.</p>
+</div></footer>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>

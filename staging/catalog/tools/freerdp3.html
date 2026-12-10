@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>freerdp3 — عميل ومكتبة RDP للاتصال بسطح مكتب ويندوز</title>
+<meta name="description" content="عميل ومكتبة RDP للاتصال بسطح مكتب ويندوز">
+<link rel="stylesheet" href="../assets/catalog.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="logo">K</span> كالي لينكس بالعربي</a>
+    <nav class="nav"><a href="../../index.html">الرئيسية</a><a href="../index.html">الكتالوج</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="../../index.html">الرئيسية</a> / <a href="../index.html">الكتالوج</a> / <a href="../cat-misc.html">خدمات وأدوات مساعدة</a> / <b>freerdp3</b></nav>
+<h1 class="tool-h">freerdp3</h1>
+<p class="sub">عميل ومكتبة RDP للاتصال بسطح مكتب ويندوز</p>
+<div class="statusbox ok"><b>شغال على الموبايل</b><p>الحزمة موجودة لـ arm64 في مستودع كالي وأوامرها من سطر الأوامر، فبتشتغل جوه كالي chroot على NetHunter.</p></div>
+<section class="blk"><h2>بتعمل إيه</h2>
+<p>عميل ومكتبة RDP للاتصال بسطح مكتب ويندوز.</p>
+<p class="official"><span>الوصف الرسمي من كالي:</span> Free Remote Desktop Protocol library (development files)</p>
+</section>
+<section class="blk"><h2>التثبيت</h2><p class="lbl">على كالي chroot جوه NetHunter (nethunter -r):</p><div class="cmd"><pre><code>sudo apt update
+sudo apt install -y freerdp3-dev</code><button class="copy" type="button">نسخ</button></div></section>
+<section class="blk"><h2>الأوامر</h2>
+<p class="lbl">الأوامر دي من التوثيق الرسمي للأداة على موقع كالي، وكل أمر ليه زر نسخ لوحده.</p>
+<div class="cmdwrap"><div class="cmd"><pre><code>freerdp-proxy -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A server binary allowing MITM proxying of RDP connections</p></div><div class="cmdwrap"><div class="cmd"><pre><code>sdl-freerdp --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">FreeRDP SDL client</p></div><div class="cmdwrap"><div class="cmd"><pre><code>freerdp-shadow-cli -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A utility for sharing a X display via RDP.</p></div><div class="cmdwrap"><div class="cmd"><pre><code>xfreerdp --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">FreeRDP X11 client</p></div><div class="cmdwrap"><div class="cmd"><pre><code>freerdp-proxy3 -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A server binary allowing MITM proxying of RDP connections</p></div><div class="cmdwrap"><div class="cmd"><pre><code>sdl-freerdp3 --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">FreeRDP SDL client</p></div><div class="cmdwrap"><div class="cmd"><pre><code>freerdp-shadow-cli3 -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A utility for sharing a X display via RDP.</p></div><div class="cmdwrap"><div class="cmd"><pre><code>xfreerdp3 --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">FreeRDP X11 client</p></div><div class="cmdwrap"><div class="cmd"><pre><code>winpr-hash --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">NTLM hashing tool</p></div><div class="cmdwrap"><div class="cmd"><pre><code>winpr-makecert -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A tool to create X.509 certificates.</p></div><div class="cmdwrap"><div class="cmd"><pre><code>winpr-hash3 --help</code><button class="copy" type="button">نسخ</button></div><p class="cap">NTLM hashing tool</p></div><div class="cmdwrap"><div class="cmd"><pre><code>winpr-makecert3 -h</code><button class="copy" type="button">نسخ</button></div><p class="cap">A tool to create X.509 certificates.</p></div>
+</section>
+<section class="blk"><h2>على الكمبيوتر / المعمل</h2><p>نفس الأمر شغال على كالي عادي على الكمبيوتر (VM أو لاب) من غير أي تعديل.</p></section>
+<section class="blk"><h2>معمل التجربة</h2><p>جهازك (127.0.0.1)، أو شبكة بيتك، أو جهاز في معمل تدريب زي TryHackMe أو HackTheBox.</p></section>
+<section class="blk"><h2>معلومات الأداة</h2><dl class="meta">
+<dt>الحزمة</dt><dd><code>freerdp3-dev</code></dd>
+<dt>الإصدار في كالي</dt><dd>3.33.1</dd>
+<dt>الحالة على الموبايل</dt><dd>شغال على الموبايل</dd>
+<dt>تصنيف كالي الرسمي</dt><dd>Lateral Movement، Application Layer Protocol</dd><dt>ميتاباكدجات</dt><dd>kali-tools-top10، kali-tools-information-gathering، kali-tools-passwords، kali-tools-top10، kali-tools-vulnerability، kali-tools-web</dd><dt>حزم تانية من نفس الصفحة</dt><dd>freerdp-proxy، freerdp-proxy-modules، freerdp-sdl، freerdp-shadow-x11، freerdp-wayland، freerdp-x11، freerdp3-dev، freerdp3-proxy</dd>
+<dt>صفحة كالي</dt><dd><a href="https://www.kali.org/tools/freerdp3/" target="_blank" rel="noopener">kali.org/tools/freerdp3/</a></dd>
+</dl></section>
+<p class="back"><a href="../cat-misc.html">← كل أدوات خدمات وأدوات مساعدة</a></p>
+</main>
+<footer class="foot"><div class="wrap">
+<p>كل الأوامر هنا تتجرب على <strong>جهازك أنت</strong> أو <strong>شبكة بيتك</strong> أو <strong>معمل تدريب</strong>. أي جهاز أو شبكة أو موقع مش بتاعك ومن غير إذن مكتوب: ممنوع قانونياً.</p>
+<p class="src">المصدر: موقع كالي الرسمي (kali.org/tools) وحزم مستودع kali-rolling لـ arm64 وamd64.</p>
+</div></footer>
+<script src="../assets/catalog.js"></script>
+</body>
+</html>
