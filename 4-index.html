@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>كالي لينكس بالعربي — أدوات كالي وأمان الموبايل على تيرمكس</title>
+<meta name="description" content="دليل عربي لأهم ٢٠ أداة في كالي لينكس وأدوات أمان الموبايل: بتعمل إيه، إزاي تنزّلها وتشغّلها على تيرمكس وNetHunter، أوامر الأساس، ومعمل تجربة قانوني.">
+<style>
+:root{
+  --bg:#0a0e13; --panel:#111a23; --panel2:#0d151d; --line:#1e2c3a;
+  --txt:#e7eef7; --dim:#93a6bb; --acc:#4da3ff; --acc-soft:rgba(77,163,255,.12);
+  --ok:#35d07f; --warn:#ffb86b; --danger:#ff6b6b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  overflow-x:hidden;margin:0;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* hero */
+header.hero{
+  background:radial-gradient(1200px 400px at 80% -10%,rgba(77,163,255,.18),transparent 60%),
+             linear-gradient(180deg,#0d1826,#0a0e13);
+  border-bottom:1px solid var(--line);padding:38px 0 26px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#4da3ff,#2f6fd0);color:#04121f;font-weight:800;font-size:20px;
+  font-family:var(--mono);flex:0 0 auto;
+}
+h1{font-size:clamp(22px,4.6vw,32px);margin:0;letter-spacing:.2px}
+.tag{color:var(--dim);margin:10px 0 0;max-width:62ch;font-size:15.5px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:7px 12px;font-size:13.5px;color:var(--dim);
+}
+.stat b{color:var(--txt);font-size:15px}
+
+/* legal */
+.legal{
+  margin:22px 0 0;background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.32);
+  border-inline-start:4px solid var(--danger);border-radius:12px;padding:14px 16px;
+}
+.legal h2{margin:0 0 6px;font-size:16px;color:#ffb3b3}
+.legal p{margin:0;font-size:14.5px;color:#f0d9d9}
+.legal strong{color:#fff}
+
+/* start steps */
+section.block{margin:34px 0}
+h2.sec{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2.sec .n{font-size:12.5px;color:var(--dim);font-weight:400;background:var(--panel);
+  border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+p.sec-sub{margin:0 0 14px;color:var(--dim);font-size:14.5px}
+.steps{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+.step{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step h3{margin:0 0 8px;font-size:15.5px;color:var(--txt)}
+.step h3 span{color:var(--acc);font-family:var(--mono);font-size:13px;margin-inline-end:6px}
+.step p{margin:8px 0 0;font-size:13.8px;color:var(--dim)}
+.step.full{grid-column:1/-1}
+
+/* code */
+pre{
+  margin:0;background:#060b11;border:1px solid var(--line);border-radius:10px;
+  max-width:100%;padding:11px 13px 11px 52px;overflow:auto;direction:ltr;text-align:left;
+  font-family:var(--mono);font-size:13px;line-height:1.65;color:#cfe6ff;
+  -webkit-overflow-scrolling:touch;
+}
+pre code{font-family:inherit;white-space:pre}
+.cmd{position:relative;margin:0 0 8px}
+.cmd:last-child{margin-bottom:0}
+.copy{
+  position:absolute;top:8px;left:8px;background:#12202e;color:var(--dim);
+  border:1px solid var(--line);border-radius:7px;font:inherit;font-size:11.5px;
+  padding:2px 8px;cursor:pointer;
+}
+.copy:hover{color:var(--txt);border-color:#2f4a63}
+.copy.done{color:var(--ok);border-color:rgba(53,208,127,.45)}
+
+/* toolbar */
+.toolbar{
+  position:sticky;top:0;z-index:20;background:rgba(10,14,19,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;
+}
+.search{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  color:var(--txt);font:inherit;font-size:15px;padding:10px 14px;outline:none;
+}
+.search:focus{border-color:#2f5a86;box-shadow:0 0 0 3px var(--acc-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  background:var(--panel);border:1px solid var(--line);color:var(--dim);
+  border-radius:99px;padding:6px 13px;font:inherit;font-size:13.5px;cursor:pointer;
+}
+.chip:hover{color:var(--txt)}
+.chip.on{background:var(--acc-soft);border-color:#2f6ea8;color:#bfe0ff}
+.chip .c{opacity:.65;font-size:12px;margin-inline-start:4px}
+
+/* cards */
+.group{margin:26px 0 0}
+.group h3{
+  font-size:17px;margin:0 0 3px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+}
+.group h3 .cnt{font-size:12.5px;color:var(--dim);font-weight:400}
+.group .gdesc{margin:0 0 13px;color:var(--dim);font-size:13.8px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.grid>*{min-width:0}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{
+  min-width:0;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line);border-radius:15px;padding:16px 16px 15px;
+}
+.card .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card .nm{font-family:var(--mono);font-size:16.5px;color:#dbeaff;font-weight:600}
+.card .ar{color:var(--dim);font-size:14px}
+.card .what{margin:10px 0 12px;font-size:14.6px}
+.row{margin:0 0 11px}
+.row .lbl{
+  display:block;font-size:11.5px;color:var(--dim);letter-spacing:.4px;
+  margin-bottom:5px;
+}
+.row .lbl b{color:#9fc3e6;font-weight:600}
+.badge{
+  font-size:11.5px;border-radius:99px;padding:2px 9px;border:1px solid var(--line);
+  color:var(--dim);background:#0b131b;
+}
+.badge.ok{color:#8fe8bd;border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08)}
+.badge.warn{color:#ffd39b;border-color:rgba(255,184,107,.35);background:rgba(255,184,107,.08)}
+.badge.bad{color:#ffb3b3;border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
+.cmds{list-style:none;margin:0;padding:0}
+.cmds li{margin:0 0 9px}
+.cmds li:last-child{margin-bottom:0}
+.cmds .d{font-size:13.4px;color:var(--dim);margin-top:4px}
+.lab{
+  margin-top:12px;background:rgba(77,163,255,.07);border:1px solid rgba(77,163,255,.25);
+  border-radius:11px;padding:9px 12px;font-size:13.4px;color:#cfe3f8;
+}
+.lab b{color:#9fc9f2;font-size:12px;letter-spacing:.3px;display:block;margin-bottom:2px}
+.note{
+  margin-top:9px;border-inline-start:3px solid var(--warn);padding:2px 10px;
+  font-size:13.2px;color:#e8d3b5;
+}
+.empty{color:var(--dim);text-align:center;padding:26px 0;display:none}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.tips{grid-template-columns:1fr 1fr}}
+.tips li{background:#0b131b;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.8px;color:var(--dim)}
+.tips li b{display:block;color:#cfe3f8;font-size:14px;margin-bottom:2px}
+.card.guide{grid-column:1/-1}
+.card.concept{grid-column:1/-1}
+.plain{margin:0;font-size:14.4px;color:var(--txt)}
+.ul{margin:0;padding-inline-start:18px;font-size:14px;color:var(--dim)}
+.ul li{margin:0 0 5px}
+.nm.nmar{font-family:inherit;font-size:16px}
+
+/* labs */
+.labs{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.labs{grid-template-columns:1fr 1fr}}
+.labcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;
+}
+.labcard .t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.labcard .t a{font-size:15px;font-weight:600}
+.labcard .t .free{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.labcard p{margin:5px 0 0;font-size:13.4px;color:var(--dim)}
+
+footer{
+  margin:44px 0 0;border-top:1px solid var(--line);padding:22px 0 40px;
+  color:var(--dim);font-size:13px;
+}
+footer p{margin:0 0 6px}
+kbd{
+  font-family:var(--mono);font-size:12px;background:#0b131b;border:1px solid var(--line);
+  border-radius:5px;padding:1px 5px;color:#cfe6ff;direction:ltr;display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">K</div>
+      <h1>كالي لينكس بالعربي</h1>
+    </div>
+    <p class="tag">٢٠ أداة من أشهر أدوات كالي، وقسم كامل لأمان الموبايل. كل أداة بشرح عربي بسيط: بتعمل إيه، إزاي تنزّلها وتشغّلها على تيرمكس وNetHunter على موبايلك، أوامر الأساس، ومعمل تجربة قانوني تجرب فيه بأمان.</p>
+    <div class="stats">
+      <div class="stat"><b>٢٩</b> أداة وصفحة</div>
+      <div class="stat"><b>٧</b> أقسام</div>
+      <div class="stat">تيرمكس + NetHunter</div>
+      <div class="stat">أوامر جاهزة للنسخ</div>
+    </div>
+
+    <div class="legal">
+      <h2>اقرأ ده قبل أي أمر</h2>
+      <p>كل الأوامر هنا تتجرب على <strong>جهازك أنت</strong> أو <strong>شبكة بيتك</strong> أو <strong>معمل تدريب</strong> (TryHackMe، HackTheBox، DVWA). فحص أو تجربة أي جهاز أو موقع أو شبكة <strong>مش بتاعتك ومن غير إذن مكتوب</strong> ممنوع قانونياً، حتى لو الأمر سهل. الأدوات دي مش لعبة، ونتيجتها بتتحاسب عليها.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="block" id="start">
+    <h2 class="sec">ابدأ من هنا <span class="n">قبل الأدوات</span></h2>
+    <p class="sec-sub">لو كالي لسه مش متثبت على موبايلك، دي الخطوات اللي بنيت عليها الدليل. لو متثبت عندك، انزل على الأدوات على طول.</p>
+    <div class="steps">
+      <div class="step">
+        <h3><span>1</span>ثبّت NetHunter على تيرمكس</h3>
+        <div class="cmd"><pre><code>pkg update
+pkg install -y wget
+wget -O install-nethunter-termux https://offs.ec/2MceZWr
+chmod +x install-nethunter-termux
+./install-nethunter-termux</code><button class="copy" type="button">نسخ</button></div>
+        <p>المثبّت بيسألك تختار نسخة. اختار <kbd>nano</kbd> (الأخف). التنزيل بياخد وقت، سيب الموبايل على الشاحن ومتقفلش الشاشة.</p>
+      </div>
+      <div class="step">
+        <h3><span>2</span>ادخل على كالي</h3>
+        <div class="cmd"><pre><code>nethunter</code><button class="copy" type="button">نسخ</button></div>
+        <div class="cmd"><pre><code>nethunter -r</code><button class="copy" type="button">نسخ</button></div>
+        <p>الأولى بتدخلك كالي كـمستخدم عادي. التانية <kbd>root</kbd>، وهي اللي هتحتاجها في الأدوات اللي بتلتقط شبكة (tcpdump، wireshark، aircrack-ng، ettercap).</p>
+      </div>
+      <div class="step full">
+        <h3><span>3</span>نزّل الـ٢٠ أداة مرة واحدة</h3>
+        <div class="cmd"><pre><code>df -h /</code><button class="copy" type="button">نسخ</button></div>
+        <p>اتأكد من المساحة الأول: التنزيل ده بياخد جيجات. بعدها من جوه كالي:</p>
+        <div class="cmd"><pre><code>apt update
+apt install -y nmap wireshark tshark tcpdump netcat-traditional nikto sqlmap gobuster dirb whatweb wfuzz hydra john hashcat aircrack-ng ettercap-text-only dnsenum theharvester binwalk</code><button class="copy" type="button">نسخ</button></div>
+        <p>Metasploit مش في السطر ده لأنه تقيل لوحده: <kbd>apt install -y metasploit-framework</kbd>. سيبها لآخر لما تشوف المساحة.</p>
+      </div>
+      <div class="step full">
+        <h3><span>4</span>الديسكتوب (KeX) للأدوات اللي ليها واجهة</h3>
+        <div class="cmd"><pre><code>nethunter kex passwd
+nethunter kex &</code><button class="copy" type="button">نسخ</button></div>
+        <p>بعدها افتح تطبيق <kbd>NetHunter KeX</kbd> من الستور وادخل بالباسورد اللي حطيته. الأدوات اللي محتاجة واجهة: wireshark، ettercap <kbd>-G</kbd>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="دوّر على أداة… (nmap، sqlmap، واي فاي)" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="app"></main>
+  <p class="empty" id="empty">مفيش أداة بالاسم ده. جرّب اسم تاني، أو امسح البحث.</p>
+
+  <section class="block" id="labs">
+    <h2 class="sec">معامل التجربة القانونية <span class="n">جرّب من غير ما تخالف قانون</span></h2>
+    <p class="sec-sub">دي أماكن مصممة أصلاً إنك تهاجمها وتتعلم فيها. أي أداة فوق، هدفها الأول يبقى واحد من دول أو جهازك.</p>
+    <div class="labs">
+      <div class="labcard">
+        <div class="t"><a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a><span class="free">فيه مسارات مجانية</span></div>
+        <p>غرف جاهزة بخطوات، مناسبة للبداية. أغلبها بتفتح من المتصفح على الموبايل من غير ما تحتاج جهاز.</p>
+      </div>
+      <div class="labcard">
+        <div class="t"><a href="https://www.hackthebox.com" target="_blank" rel="noopener">Hack The Box</a><span class="free">فيه أجهزة مجانية</span></div>
+        <p>أجهزة كاملة تفحصها بأدواتك. أصعب من TryHackMe، خليها بعد ما تخلص الأساسيات.</p>
+      </div>
+      <div class="labcard">
+        <div class="t"><a href="https://github.com/digininja/DVWA" target="_blank" rel="noopener">DVWA</a><span class="free">مفتوح المصدر</span></div>
+        <p>موقع ويب مقصود يكون فيه ثغرات، بمستويات صعوبة. الهدف المثالي لـ sqlmap وnikto وgobuster وhydra.</p>
+      </div>
+      <div class="labcard">
+        <div class="t"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy</a><span class="free">مجاني بالكامل</span></div>
+        <p>معامل ويب حقيقية مجانية بشرح منظم. أحسن مكان تفهم فيه الثغرات قبل ما تجرب أدواتها.</p>
+      </div>
+      <div class="labcard">
+        <div class="t"><a href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener">OWASP Juice Shop</a><span class="free">مفتوح المصدر</span></div>
+        <p>تطبيق ويب حديث فيه تحديات مرتبة. بيشتغل محلي أو أونلاين.</p>
+      </div>
+      <div class="labcard">
+        <div class="t"><a href="https://www.vulnhub.com" target="_blank" rel="noopener">VulnHub</a><span class="free">أجهزة مجانية</span></div>
+        <p>أجهزة افتراضية جاهزة فيها ثغرات، منها Metasploitable. محتاجة كمبيوتر يشغل جهاز افتراضي، مش الموبايل.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>الدليل ده اتعمل مخصوص ليك: كالي على تيرمكس على موبايلك. كل أمر هنا مجرّب على تيرمكس وNetHunter، والأدوات اللي مش بتشتغل كويس على الموبايل مكتوب عليها كده صراحة.</p>
+    <p>آخر تحديث: ١٠ ديسمبر ٢٠٢٦. الترجمة والأوامر بتتحدث مع نسخ كالي الجديدة.</p>
+  </footer>
+</div>
+
+<script>
+const CATS = [
+  {id:'mobile',name:'أمان الموبايل', desc:'أدوات بتشتغل على موبايلك أنت: تفك تطبيقك، تتابع ترافيكه، وتفحص شبكة بيتك. وبعدها شرح مبسط لأشهر طرق الهجوم على الموبايلات وحمايتها، من غير أي أداة أو خطوة تنفيذ. ملحوظة: MobSF (تحليل شامل للـAPK) محتاج كمبيوتر، مش بيشتغل على تيرمكس.'},
+  {id:'net',  name:'شبكات',              desc:'فهم الشبكة اللي انت عليها: مين متصل، إيه مفتوح، وإيه اللي بيمر.'},
+  {id:'web',  name:'ويب',                desc:'فحص سيرفرات وصفحات الويب: إعدادات ضعيفة، صفحات مخفية، وثغرات معروفة.'},
+  {id:'pw',   name:'باسوردات',           desc:'اختبار قوة الباسورد والهاش على أنظمة انت اللي عملتها.'},
+  {id:'wifi', name:'واي فاي',            desc:'أمان شبكات الواي فاي، على شبكتك أنت.'},
+  {id:'recon',name:'جمع معلومات وتحليل', desc:'معلومات متاحة علناً عن دومين، وتحليل ملفات وفيرموير.'},
+  {id:'fw',   name:'إطار استغلال',       desc:'أدوات جاهزة للاستغلال المنظم، على أهداف معامل بس.'}
+];
+
+const TOOLS = [
+{
+  id:'m-nmap', name:'nmap', ar:'فحص شبكة بيتك من الموبايل', cat:'mobile',
+  what:'نفس nmap، بس متثبتة على تيرمكس نفسها من غير كالي: تعرف كل جهاز متصل بشبكة بيتك والمنافذ المفتوحة عليه. مفيدة لما تحس إن فيه جهاز غريب على الشبكة.',
+  install:'pkg install -y nmap net-tools',
+  run:'ifconfig wlan0',
+  cmds:[
+    {c:'nmap -sn 192.168.1.0/24', d:'كل الأجهزة المتصلة بشبكتك دلوقتي، بدّل الأرقام بشبكة بيتك'},
+    {c:'nmap -sV 192.168.1.1', d:'الخدمات اللي شغالة على راوتر بيتك'}
+  ],
+  lab:'شبكة بيتك أنت. أي شبكة تانية (قهوة، جيران، شغل) مش بتاعتك، فحصها من غير إذن ممنوع.',
+  mob:'ok'
+},
+{
+  id:'m-jadx', name:'jadx', ar:'فك APK وقراءة الكود', cat:'mobile',
+  what:'بتفك تطبيق أندرويد (APK) وترجّعه كود جافا مقروء. بتشوف تطبيقك بيعمل إيه فعلاً، وبتتعلم من كود مفتوح المصدر.',
+  install:'apt install -y jadx',
+  run:'jadx -d out app.apk',
+  cmds:[
+    {c:'jadx -d out --no-res app.apk', d:'الكود بس من غير الموارد، أسرع على الموبايل'}
+  ],
+  lab:'APK أنت بنيته، أو تطبيق مفتوح المصدر من GitHub. متفكّش تطبيق حد تاني.',
+  mob:'ok', note:'بيتنزّل جوه كالي على NetHunter (nethunter)، مش في تيرمكس نفسها. محتاج جافا وموجود جوه كالي. والشغل كله من سطر الأوامر، والـ jadx-gui مش هيفيدك على الموبايل.'
+},
+{
+  id:'m-apktool', name:'apktool', ar:'فتح وإعادة بناء APK', cat:'mobile',
+  what:'بتفك الـAPK لملفات الموارد والمانيفست والسمالي (smali)، وبتعيد بناءه تاني بعد التعديل. دي الطريقة اللي تعدل بيها تطبيقك أنت.',
+  install:'apt install -y apktool',
+  run:'apktool d app.apk -o app_out',
+  cmds:[
+    {c:'apktool b app_out -o new.apk', d:'يعيد بناءه بعد التعديل'},
+    {c:'apksigner sign --ks my.keystore new.apk', d:'التوقيع، ومن غيره الأندرويد مش هيركّبه (apt install -y apksigner لو مش موجود)'}
+  ],
+  lab:'تطبيقك أنت: عدّل حاجة بسيطة، ابنيه، وقّعه، وركّبه على موبايلك.',
+  mob:'ok', note:'إعادة البناء محتاجة توقيع بمفتاحك. ولو عدّلت في تطبيق حد تاني ووزّعته، ده تعديل غير مسموح.'
+},
+{
+  id:'m-mitmproxy', name:'mitmproxy', ar:'متابعة ترافيك تطبيقك', cat:'mobile',
+  what:'بروكسي بيعرضلك كل طلب بيطلع من التطبيق وكل رد بيرجع، وبتقدر تعدّلهم. أحسن طريقة تفهم تطبيقك بيبعت إيه بالظبط.',
+  install:'apt install -y mitmproxy',
+  run:'mitmweb --listen-port 8080',
+  cmds:[
+    {c:'mitmdump -p 8080 -w traffic.flow', d:'يسجّل الترافيك في ملف بدل الواجهة'},
+    {c:'mitmproxy -p 8080', d:'واجهة سطر الأوامر، أخف على الموبايل'}
+  ],
+  lab:'تطبيق أنت بنيته على موبايلك. لاحظ إن أندرويد من ٧ مش بيثق في شهادات المستخدم، فلو تطبيقك محتاج، افتح له network_security_config.',
+  mob:'ok', note:'إعداد البروكسي: Wi-Fi ← الشبكة اللي عليها ← Proxy ← Manual ← 127.0.0.1 و8080. والشهادة تتحمّل من mitm.it.'
+},
+{
+  id:'m-protect', name:'حماية الموبايل', ar:'إزاي تحمي موبايلك', cat:'mobile', guide:true,
+  what:'أمان الموبايل مش أدوات، أغلب الوقت إعدادات صح. دي أهم الحاجات اللي بتمنع معظم المشاكل، وكلها في إيدك دلوقتي.',
+  bullets:[
+    {h:'الأذونات', d:'من الإعدادات ← التطبيقات، راجع كل تطبيق: مين بيقرأ رسايلك، مين بيشوف موقعك، مين بيسجل الصوت. امنع أي إذن مش لازم للتطبيق ده.'},
+    {h:'إمكانية الوصول (Accessibility)', d:'أخطر إذن على أندرويد: بيخلي التطبيق يقرأ الشاشة ويتحكم فيها. مفيش تطبيق عادي محتاجه، إلا قارئ شاشة أو أداة إدخال أنت متأكد منها.'},
+    {h:'قراءة الإشعارات', d:'تطبيق بيقرأ إشعاراتك بيشوف كل رسالة وكود تحقق بوصلك. راجعه واقفل اللي مش محتاج.'},
+    {h:'APK من بره الستور', d:'متثبتش APK وصلك على واتساب أو تليجرام. لو لازم، خليه من مصدر رسمي، واقفل "تثبيت من مصادر غير معروفة" بعد ما تخلص.'},
+    {h:'التحديثات', d:'خلي النظام وتطبيقات جوجل بتتحدث. أغلب الاختراقات بتستغل ثغرة قديمة اتصلحت من شهور.'},
+    {h:'قفل الشاشة والتشفير', d:'PIN ٦ أرقام على الأقل، والتشفير شغال (افتراضي في الأندرويد الحديث). من غيره، أي حد واخد الموبايل بياخد كل حاجة.'},
+    {h:'USB debugging', d:'سيبه مقفول. مفتوح معناها أي جهاز توصله بالموبايل يقدر يتحكم فيه.'},
+    {h:'شبكة البيت', d:'باسورد WPA2 أو WPA3 قوي على الراوتر، وفيرموير محدث. الشبكة دي بابك الأول.'}
+  ],
+  mob:'ok'
+},
+{
+  id:'c-apk', name:'تطبيقات APK خبيثة', ar:'مفهوم: إزاي تطبيق ممكن يكون هو المشكلة', cat:'mobile', concept:true,
+  what:'أغلب اللي بيتبهدل على الموبايل بيدخل من تطبيق انت ثبته بنفسك. مش محتاج تكون خبير أمن عشان تتلخبط، محتاج تعرف إزاي الطريق ده بيشتغل.',
+  reach:'لينك على واتساب أو تليجرام بيوعدك بنسخة مدفوعة مجاناً (واتساب بلس، تطبيق بنك، لعبة)، فتنزّل ملف APK من بره Google Play وتثبته بنفسك. أو تطبيق على الستور نفسه بيطلب أذونات مالهاش أي لازمة لشغله.',
+  sees:'التطبيق بيفتح ويشتغل عادي، أو مش بيفتح خالص وانت مشفتش حاجة. اللي يحصل بعد كده في الخلفية: بيطلب إذن قراءة الإشعارات أو إمكانية الوصول، وبعدها مفيش أي علامة ظاهرة.',
+  protect:[
+    'ثبّت من Google Play أو من موقع المطوّر الرسمي بس. أي APK وصلك في شات اعتبره مشبوه.',
+    'اقفل "تثبيت من مصادر غير معروفة" بعد كل مرة تخلص فيها، مفتوح على طول = باب مفتوح.',
+    'قبل التثبيت، شوف الأذونات: تطبيق مشمّس أو لعبة مش محتاج يقرأ إشعاراتك.',
+    'سيب Play Protect شغال، وافحص بيه قبل التثبيت.'
+  ],
+  mob:'ok'
+},
+{
+  id:'c-phish', name:'التصيد وصفحات الدخول المزيفة', ar:'مفهوم: الصفحة اللي بتشبه الأصلية', cat:'mobile', concept:true,
+  what:'التصيد مش اختراق تقني، ده استدراج. الصفحة بتشبه الحقيقية بالظبط، وانت اللي بتكتب الباسورد فيها.',
+  reach:'رسالة SMS أو واتساب أو إيميل فيها لينك: "حسابك هيتقفل"، "شحنة مستنية"، "جائزة". اللينك بيفتح صفحة دخول شبه جوجل أو انستجرام أو البنك، وأحياناً الدومين قريب من الأصلي بحرف واحد بس.',
+  sees:'صفحة بتطلب إيميل وباسورد، وأحياناً كود تحقق. بعد ما تكتبهم، إما بترجعك للصفحة الحقيقية، أو بتقولك "حصل خطأ، جرّب تاني"، وده أسوأ سيناريو لأنك هتكتب تاني.',
+  protect:[
+    'افتح المواقع من التطبيق الرسمي أو بكتابة العنوان بنفسك. متضغطش لينك في رسالة عشان تدخل حسابك.',
+    'بص على الدومين قبل ما تكتب أي حاجة. لو مش متأكد، اقفل.',
+    'فعّل التحقق بخطوتين، والأفضل بتطبيق مصادقة مش برسالة SMS.',
+    'مفيش شركة محترمة بتطلب منك كود تحقق على الشات أو في صفحة.',
+    'خلي مدير الباسوردات هو اللي يملأ البيانات: هو مش هيقولك إن ده موقع غريب، بس مش هيملا في دومين غلط.'
+  ],
+  mob:'ok'
+},
+{
+  id:'c-stalker', name:'تطبيقات المراقبة', ar:'مفهوم: تطبيق بيراقب من غير علمك', cat:'mobile', concept:true,
+  what:'تطبيقات "مراقبة" بتتنزل باسم تطبيق تاني، وبتشتغل في الخلفية من غير أيقونة واضحة. الوصول ليها بيحتاج حد يوصل للموبايل بإيده أو لحساب جوجل بتاعك.',
+  reach:'حد عنده وصول فيزيائي للموبايل بيثبت تطبيق في دقيقة، أو حد عنده باسورد حساب جوجل بتاعك بيدخل من جهازه ويشغّل حاجة، أو تطبيق "مراقبة أهل" اتحط من غير علمك. وأحياناً بتجيلك في شكل تطبيق تنظيف أو تحسين بطارية.',
+  sees:'غالباً مفيش أيقونة، أو أيقونة باسم عام. العلامات غير مباشرة: البطارية بتنزل بسرعة، البيانات بتخلص بسرعة، الموبايل بيسخن وهو مش شغال، إشعارات غريبة، جهاز مش بتاعك في حساب جوجل، أو إعدادات أمان اتغيرت لوحدها.',
+  protect:[
+    'باسورد قوي + تحقق بخطوتين على حساب جوجل. ده لوحده بيقفل أغلب الطرق دي.',
+    'راجع "الأجهزة المسجلة" في حساب جوجل، واطرد أي جهاز مش بتاعك.',
+    'راجع قائمة التطبيقات كاملة من الإعدادات، مش من الديسكتوب، وخصوصاً اللي ليه إمكانية وصول أو مسؤول جهاز.',
+    'لو شاكك إن حد عنده وصول: غيّر باسورد جوجل من جهاز تاني، وبعدين امسح الموبايل وأعد تثبيت اللي انت عايزه بنفسك.'
+  ],
+  mob:'ok'
+},
+{
+  id:'c-sim', name:'SIM swap', ar:'مفهوم: رقمك يروح لحد تاني', cat:'mobile', concept:true,
+  what:'بدل ما يخترق حسابك، بياخد رقمك نفسه. بعدها كل رسالة وكود تحقق بيوصله هو.',
+  reach:'حد بيقنع شركة الاتصالات إنه أنت (بمعلومات عنك من تصيد أو من مصادر عامة) ويطلع شريحة بديلة برقمك. الشركة لو مش متأكدة، بتطلع الشريحة بأي بيانات مقنعة.',
+  sees:'الشبكة بتقطع فجأة وتبقى "No service" لفترة، أو رسالة من الشركة عن تغيير شريحة أو خدمة مش أنت طالبها، أو مكالمات ورسايل مش بوصلاك.',
+  protect:[
+    'حط باسورد أو PIN على حساب شركة الاتصالات عند الاتصال بخدمة العملاء.',
+    'متخليش رسايل SMS هي الطريقة الوحيدة للتحقق بخطوتين. استخدم تطبيق مصادقة أو مفتاح أمان.',
+    'لو الشبكة قطعت من غير سبب واضح، كلم الشركة فوراً من رقم تاني.',
+    'قلل اللي بتشاركه علناً عن رقمك، وخصوصاً مع أي حد بيتصل بيك ويطلب تأكيد بيانات.'
+  ],
+  mob:'ok'
+},
+{
+  id:'c-wifi', name:'نقاط واي فاي مزيفة', ar:'مفهوم: الشبكة المفتوحة اللي بتاخد بياناتك', cat:'mobile', concept:true,
+  what:'شبكة مفتوحة باسم يشبه المكان اللي انت فيه. انت بتتوصل بيها بإرادتك، وهي اللي بتراقب أو بتستدرج.',
+  reach:'شبكة مفتوحة باسم قريب من اسم المكان (Cafe_Free_WiFi)، أو صفحة دخول بتطلب "تسجيل دخول بجوجل أو فيسبوك" عشان تدخل النت. الصفحة دي مش بتاعة جوجل، دي بتاعة الشبكة.',
+  sees:'شبكة مفتوحة من غير باسورد، أو صفحة تسجيل دخول غريبة قبل ما النت يشتغل، أو تحذير شهادة في المتصفح، أو بطء مفاجئ.',
+  protect:[
+    'متوصلش شبكة مفتوحة وأنت بتفتح بنك أو إيميل. استخدم بيانات الموبايل في الحاجات دي.',
+    'أي صفحة "تسجيل دخول" قبل النت، دي علامة خطر. اقفل ومتوصلش.',
+    'اتأكد إن الموقع https والشهادة سليمة، ومتكمّلش لو المتصفح حذّرك.',
+    'استخدم VPN موثوق على الشبكات العامة، واقفل "الاتصال التلقائي بالشبكات المفتوحة".'
+  ],
+  mob:'ok'
+},
+{
+  id:'nmap', name:'nmap', ar:'ماسح الشبكة', cat:'net',
+  what:'بتكتشف الأجهزة المتصلة بالشبكة، والمنافذ المفتوحة على كل جهاز، والخدمة والنسخة اللي شغالة على كل منفذ. أول أداة بتبدأ بيها أي فحص.',
+  install:'apt install -y nmap',
+  run:'nmap 127.0.0.1',
+  cmds:[
+    {c:'nmap -sV 127.0.0.1', d:'الخدمات وإصداراتها على جهازك نفسه'},
+    {c:'nmap -sn 192.168.1.0/24', d:'الأجهزة المتصلة بشبكة بيتك (بدّل الأرقام بشبكة راوترك)'},
+    {c:'nmap -p- 192.168.1.1', d:'كل المنافذ على راوتر شبكتك، مش أشهر ١٠٠٠ بس'}
+  ],
+  lab:'جهازك (127.0.0.1)، أو راوتر شبكتك، أو هدف في TryHackMe.',
+  mob:'ok'
+},
+{
+  id:'wireshark', name:'wireshark', ar:'محلل الشبكة (الواجهة تحتاج ديسكتوب)', cat:'net',
+  what:'أشهر أداة لتحليل حزم الشبكة، بواجهة رسومية. الواجهة مش بتفتح في تيرمكس ولا في كالي chroot من غير جلسة ديسكتوب (KeX أو VNC)، فالصفحة دي بتبدأ بـ tshark، وwireshark نفسها لما يبقى عندك ديسكتوب.',
+  install:'apt install -y wireshark tshark',
+  run:'tshark -D',
+  cmds:[
+    {c:'tshark -i any -c 20', d:'أول ٢٠ حزمة، نفس اللي wireshark بتعمله بس من سطر الأوامر'},
+    {c:'tshark -i any -Y dns', d:'طلبات DNS بس'},
+    {c:'nethunter kex &', d:'تفتح جلسة ديسكتوب على الموبايل (أو VNC)، دي الشرط الوحيد لواجهة wireshark'},
+    {c:'wireshark', d:'من جوه الديسكتوب بس. من غير جلسة ديسكتوب الواجهة مش هتفتح'}
+  ],
+  lab:'التقط الترافيك وانت بتفتح موقع، واقرأ الطلبات والردود.',
+  mob:'warn', note:'wireshark (الواجهة) مش بتفتح في تيرمكس ولا في الـ chroot من غير جلسة ديسكتوب، والبديل الجاهز على الموبايل هو tshark. والالتقاط محتاج root: nethunter -r.'
+},
+{
+  id:'tshark', name:'tshark', ar:'wireshark من سطر الأوامر', cat:'net',
+  what:'نفس wireshark من غير واجهة. مناسبة للموبايل وللشغل على سيرفر، وبتقدر تفلتر الحزم بجملة واحدة.',
+  install:'apt install -y tshark',
+  run:'tshark -D',
+  cmds:[
+    {c:'tshark -i any -c 20', d:'يلتقط أول ٢٠ حزمة ويقف'},
+    {c:'tshark -i any -Y dns', d:'طلبات DNS بس، عشان تشوف المواقع اللي بتتطلب'}
+  ],
+  lab:'التقط ٢٠ حزمة وانت بتفتح موقع، وشوف أسماء الدومينات اللي اتطلبت.',
+  mob:'ok', note:'محتاج root للالتقاط: nethunter -r.'
+},
+{
+  id:'tcpdump', name:'tcpdump', ar:'التقاط سريع من سطر الأوامر', cat:'net',
+  what:'أقدم وأخف أداة التقاط حزم. مفيش واجهة، بس سريعة وبتشتغل على أي حاجة، وبتقدر تحفظ الالتقاط في ملف تفتحه بعدين.',
+  install:'apt install -y tcpdump',
+  run:'tcpdump -i any -c 10',
+  cmds:[
+    {c:'tcpdump -i any port 80', d:'طلبات الويب بس'},
+    {c:'tcpdump -i any -w cap.pcap', d:'يحفظ الالتقاط في ملف تفتحه بـ wireshark بعدين'}
+  ],
+  lab:'التقط وانت بتفتح موقع http، بعدين افتح الملف في wireshark على الكمبيوتر.',
+  mob:'ok', note:'محتاج root.'
+},
+{
+  id:'netcat', name:'netcat', ar:'توصيل وفحص منافذ', cat:'net',
+  what:'بتوصل بين جهازين، تفتح بورت تسمع عليه، وتختبر لو منفذ مفتوح. بسيطة جداً وبتستخدم جوه أدوات كتير، وفهمها بيفتحلك الشبكات.',
+  install:'apt install -y netcat-traditional',
+  run:'nc -zv 127.0.0.1 22',
+  cmds:[
+    {c:'nc -l -p 4444', d:'يفتح بورت 4444 ويستنى حد يوصل (في تيرمكس الأول)'},
+    {c:'nc 127.0.0.1 4444', d:'يتوصل بالبورت من تيرمكس تاني، وأي حاجة تكتبها تظهر هناك'}
+  ],
+  lab:'افتح بورت في تيرمكس وتوصل بيه من تيرمكس تاني. ده أبسط معمل شبكة عندك.',
+  mob:'ok'
+},
+{
+  id:'ettercap', name:'ettercap', ar:'تحليل الشبكة المحلية', cat:'net',
+  what:'بتراقب وتفهم الترافيك جوه شبكة محلية، وفي وضعها المتقدم بتعمل MITM لاختبار أمان شبكتك.',
+  install:'apt install -y ettercap-text-only',
+  run:'ettercap -T -q -i wlan0',
+  cmds:[
+    {c:'ettercap -T -i wlan0', d:'نفس الحاجة مع تفاصيل أكتر'},
+    {c:'ettercap -G', d:'الواجهة الرسومية، من جوه KeX'}
+  ],
+  lab:'راقب شبكة بيتك وانت بتفتح موقع من موبايل تاني على نفس الشبكة.',
+  mob:'bad', note:'على الموبايل: الوضع النصي بيفتح، بس مش هيلتقط ترافيك الواي فاي من غير كارت خارجي يدعم monitor mode والحقن، وواي فاي الموبايل الداخلي مش بيدعم ده. في معمل على كمبيوتر شغال عادي. والـ MITM على شبكة مش بتاعتك جريمة: على شبكة بيتك، وبلّغ كل اللي معاك.'
+},
+{
+  id:'nikto', name:'nikto', ar:'فاحص سيرفرات الويب', cat:'web',
+  what:'بتفحص سيرفر ويب وتدور على ملفات وإعدادات معروفة ضعيفة أو قديمة، وبتطلعلك تقرير بكل حاجة لقيتها.',
+  install:'apt install -y nikto',
+  run:'nikto -h http://127.0.0.1',
+  cmds:[
+    {c:'nikto -h http://192.168.1.5', d:'جهاز تاني على شبكتك (بتاعك أنت)'},
+    {c:'nikto -h URL -o report.html -Format html', d:'يحفظ التقرير في ملف تفتحه في المتصفح'}
+  ],
+  lab:'نزّل DVWA على جهاز أو استخدم هدف ويب في TryHackMe.',
+  mob:'ok'
+},
+{
+  id:'sqlmap', name:'sqlmap', ar:'اختبار SQL injection', cat:'web',
+  what:'بتختبر لو صفحة ويب فيها ثغرة SQL injection، وبتقولك نوع قاعدة البيانات والجداول اللي ممكن توصلها.',
+  install:'apt install -y sqlmap',
+  run:'sqlmap -u "http://127.0.0.1/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" --batch',
+  cmds:[
+    {c:'sqlmap -u "URL?id=1" --batch', d:'فحص أساسي من غير أسئلة، بياخد القرارات لوحده'},
+    {c:'sqlmap -u "URL?id=1" --dbs', d:'يعرض قواعد البيانات لو لقى ثغرة'},
+    {c:'sqlmap -u "URL?id=1" --cookie="PHPSESSID=..."', d:'لو الصفحة محتاجة تسجيل دخول'}
+  ],
+  lab:'DVWA بمستوى low على جهازك، أو معمل PortSwigger Web Security Academy.',
+  mob:'ok', note:'على أي موقع مش بتاعك ومش معمل مسموح، ده اختراق. ممنوع.'
+},
+{
+  id:'gobuster', name:'gobuster', ar:'البحث عن صفحات مخفية', cat:'web',
+  what:'بتجرب قائمة كلمات على موقع وتشوف أنهي صفحات أو مجلدات موجودة ومش معلن عنها في أي مكان.',
+  install:'apt install -y gobuster',
+  run:'gobuster dir -u http://127.0.0.1 -w /usr/share/dirb/wordlists/common.txt',
+  cmds:[
+    {c:'gobuster dir -u URL -w list.txt -x php,html', d:'يجرّب امتدادات كمان'},
+    {c:'gobuster vhost -u URL -w list.txt', d:'يدور على أسماء نطاقات فرعية'}
+  ],
+  lab:'سيرفرك المحلي أو DVWA.',
+  mob:'ok'
+},
+{
+  id:'dirb', name:'dirb', ar:'نفس الفكرة بس أبسط', cat:'web',
+  what:'بتدور على صفحات ومجلدات مخفية بقائمة كلمات جاهزة. أقدم من gobuster وأبسط، ومفيدة لما تكون بتتعلم.',
+  install:'apt install -y dirb',
+  run:'dirb http://127.0.0.1',
+  cmds:[
+    {c:'dirb URL /usr/share/dirb/wordlists/big.txt', d:'بقائمة أكبر، بياخد وقت أطول'},
+    {c:'dirb URL -o out.txt', d:'يحفظ النتيجة في ملف'}
+  ],
+  lab:'سيرفرك أو DVWA.',
+  mob:'ok'
+},
+{
+  id:'whatweb', name:'whatweb', ar:'الموقع شغال بإيه', cat:'web',
+  what:'بتعرف الموقع مبني بإيه: السيرفر، لغة البرمجة، إطار العمل، ونسخ المكتبات. أول خطوة قبل أي فحص ويب.',
+  install:'apt install -y whatweb',
+  run:'whatweb http://127.0.0.1',
+  cmds:[
+    {c:'whatweb -v URL', d:'تفاصيل أكتر لكل حاجة لقاها'},
+    {c:'whatweb -a 3 URL', d:'مستوى فحص أعمق، أبطأ'}
+  ],
+  lab:'قارن بصمة سيرفرك المحلي بموقع كبير، عشان تفهم الفرق.',
+  mob:'ok'
+},
+{
+  id:'wfuzz', name:'wfuzz', ar:'تجربة قيم كتير على موقع', cat:'web',
+  what:'بتاخد قائمة قيم (أسماء صفحات، أرقام، باراميترات) وتجربها على مكان محدد في الرابط، وتفلتر النتايج اللي مش مهمة.',
+  install:'apt install -y wfuzz',
+  run:'wfuzz -c -z file,/usr/share/dirb/wordlists/common.txt http://127.0.0.1/FUZZ',
+  cmds:[
+    {c:'wfuzz -c -z file,list.txt URL/FUZZ', d:'يجرب كل سطر في القائمة مكان FUZZ'},
+    {c:'wfuzz -c --hc 404 -z file,list.txt URL/FUZZ', d:'يخفي الردود 404، تبقى النتيجة أنضف'},
+    {c:'wfuzz -z range,1-100 URL/?id=FUZZ', d:'يجرب أرقام من ١ لـ١٠٠'}
+  ],
+  lab:'سيرفرك المحلي بس.',
+  mob:'ok'
+},
+{
+  id:'hydra', name:'hydra', ar:'اختبار قوة الباسورد', cat:'pw',
+  what:'بتجرب يوزرنيم وقائمة باسوردات على خدمة (SSH، FTP، فورم تسجيل دخول) عشان تعرف الباسورد ضعيف ولا قوي.',
+  install:'apt install -y hydra',
+  run:'hydra -l test -P pass.txt ssh://127.0.0.1',
+  cmds:[
+    {c:"printf '123456\\npassword\\nadmin\\n' > pass.txt", d:'قائمة صغيرة تكفي للتجربة'},
+    {c:'hydra -l admin -P pass.txt 127.0.0.1 http-post-form "/login:user=^USER^&pass=^PASS^:F=incorrect"', d:'على فورم تسجيل دخول في معمل'}
+  ],
+  lab:'خدمة SSH أو DVWA شغالة على جهازك. جرب على حساب أنت اللي عملته.',
+  mob:'ok', note:'تجريب باسوردات على خدمة مش بتاعتك = محاولة دخول غير مصرح بها. ممنوع.'
+},
+{
+  id:'john', name:'john', ar:'كسر الهاش', cat:'pw',
+  what:'بتاخد هاش (باسورد مشفر) وتجرب تكسره بقائمة كلمات، عشان تعرف الباسورد الأصلي ضعيف ولا قوي.',
+  install:'apt install -y john',
+  run:'john --test=5',
+  cmds:[
+    {c:"echo -n 'secret' | md5sum | cut -d' ' -f1 > h.txt", d:'تعمل هاش لباسورد تجريبي بنفسك'},
+    {c:'john --format=raw-md5 --wordlist=pass.txt h.txt', d:'تكسره بالقائمة الصغيرة'}
+  ],
+  lab:'هاش تعمله بنفسك لباسورد وهمي. متجربش على هاشات حد تاني.',
+  mob:'ok', note:'شغال على الموبايل، بس أبطأ من الكمبيوتر بكتير.'
+},
+{
+  id:'hashcat', name:'hashcat', ar:'كسر الهاش بسرعة أعلى', cat:'pw',
+  what:'أسرع أداة كسر هاش، وبتستخدم كارت الرسومات لو موجود. على الموبايل بتشتغل بالمعالج بس، فخد وقتك في التوقعات.',
+  install:'apt install -y hashcat',
+  run:'hashcat -I',
+  cmds:[
+    {c:'hashcat -m 0 -a 0 h.txt pass.txt', d:'MD5 بقائمة كلمات'},
+    {c:'hashcat -m 0 -a 3 h.txt ?d?d?d?d', d:'يجرب كل الأرقام الأربعة'}
+  ],
+  lab:'هاش بتاعك أنت، وقائمة كلمات صغيرة، عشان تشوف السرعة على جهازك.',
+  mob:'warn', note:'شغال على المعالج بس، وده بطيء جداً مقارنة بالكمبيوتر. وكسر هاشات مسروقة جريمة، حتى لو تقنياً سهل.'
+},
+{
+  id:'aircrack-ng', name:'aircrack-ng', ar:'أمان الواي فاي', cat:'wifi',
+  what:'مجموعة أدوات لاختبار أمان شبكات الواي فاي: تلتقط الترافيك، وتجرب باسورد الشبكة على ملف التقاط، وتشوف التشفير كافي ولا لأ.',
+  install:'apt install -y aircrack-ng',
+  run:'aircrack-ng --help',
+  cmds:[
+    {c:'airmon-ng', d:'يعرض كروت الواي فاي وحالتها'},
+    {c:'airmon-ng start wlan0', d:'يشغل وضع المراقبة، لو الكارت بيدعمه'},
+    {c:'aircrack-ng -w pass.txt capture.cap', d:'يجرب باسورد على ملف التقاط عندك'}
+  ],
+  lab:'شبكة الواي فاي بتاعتك أنت، على راوتر تقدر تعيد ضبطه لو الباسورد اتغير.',
+  mob:'bad', note:'مش هتشتغل على الموبايل نفسه: التقاط الواي فاي محتاج كارت يدعم monitor mode والحقن (injection)، وواي فاي الموبايل الداخلي مش بيدعم ده. محتاج كارت USB خارجي، أو كمبيوتر. والتقاط شبكة مش بتاعتك ممنوع قانونياً.'
+},
+{
+  id:'dnsenum', name:'dnsenum', ar:'جمع معلومات عن دومين', cat:'recon',
+  what:'بتجمع معلومات عن دومين: سيرفرات DNS، النطاقات الفرعية، عناوين IP، وسجلات البريد.',
+  install:'apt install -y dnsenum',
+  run:'dnsenum --enum yoursite.com',
+  cmds:[
+    {c:'dnsenum --enum yoursite.com --threads 5', d:'أسرع'},
+    {c:'dig yoursite.com MX', d:'لو عايز سؤال واحد بس عن سجلات البريد'}
+  ],
+  lab:'دومين تملكه أنت، أو دومين تجريبي تعمله مجاناً.',
+  mob:'ok'
+},
+{
+  id:'theharvester', name:'theHarvester', ar:'إيميلات ومعلومات عامة', cat:'recon',
+  what:'بتجمع إيميلات وأسماء نطاقات فرعية ومعلومات متاحة علناً عن دومين، من محركات البحث. بتوريك إيه اللي أي حد يقدر يعرفه عنك.',
+  install:'apt install -y theharvester',
+  run:'theHarvester -d yoursite.com -b duckduckgo',
+  cmds:[
+    {c:'theHarvester -d yoursite.com -b duckduckgo -l 200', d:'نتايج أكتر'},
+    {c:'theHarvester -d yoursite.com -b all', d:'كل المصادر، بعضها محتاج مفتاح API'}
+  ],
+  lab:'دومينك أنت، وشوف إيه المعلومات المتاحة عنك علناً. الدرس هنا خصوصية أكتر من اختراق.',
+  mob:'ok', note:'Google وBing محتاجين مفتاح API. duckduckgo شغال من غير أي مفتاح.'
+},
+{
+  id:'binwalk', name:'binwalk', ar:'تحليل الملفات والفيرموير', cat:'recon',
+  what:'بتحلل أي ملف وتعرض اللي جواه: صور مضغوطة، أنظمة ملفات، كود. أشهر استخدام ليها فحص فيرموير الراوترات.',
+  install:'apt install -y binwalk',
+  run:'binwalk firmware.bin',
+  cmds:[
+    {c:'binwalk file.bin', d:'يعرض محتويات الملف'},
+    {c:'binwalk -e file.bin', d:'يفك اللي جواه في مجلد'},
+    {c:'binwalk -A file.bin', d:'يدور على كود معماريات مختلفة'}
+  ],
+  lab:'فيرموير راوتر قديم عندك، أو أي ملف .bin أو .img.',
+  mob:'ok'
+},
+{
+  id:'metasploit', name:'metasploit', ar:'إطار الاستغلال', cat:'fw',
+  what:'إطار عمل كامل فيه وحدات جاهزة لاستغلال ثغرات معروفة، ووحدات مساعدة للفحص. تقيل على الموبايل، بس فهمه بيفرق كتير.',
+  install:'apt install -y metasploit-framework',
+  run:'msfconsole -q',
+  cmds:[
+    {c:'search ssh_version', d:'يدور على وحدة بالاسم'},
+    {c:'use auxiliary/scanner/ssh/ssh_version', d:'يختار وحدة، والوحدات المساعدة أسهل وأأمن للبداية'},
+    {c:'set RHOSTS 127.0.0.1', d:'يحدد الهدف، وبعدها run'}
+  ],
+  lab:'Metasploitable 2 (جهاز افتراضي مقصود يكون فيه ثغرات) أو هدف في TryHackMe. متشغّلش وحدة استغلال على جهاز مش بتاعك.',
+  mob:'warn', note:'تقيل وبطيء على الموبايل، والحجم كبير (حوالي جيجا أو أكتر). سيبها لآخر لما المساحة تسمح.'
+}
+];
+
+const MOB = {
+  ok:   {t:'شغال على الموبايل', c:'ok'},
+  warn: {t:'شغال مع قيود',       c:'warn'},
+  bad:  {t:'محتاج هاردوير زيادة', c:'bad'}
+};
+
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const catName = id => (CATS.find(c=>c.id===id)||{}).name || '';
+
+function codeBlock(cmd){
+  return '<div class="cmd"><pre><code>'+esc(cmd)+'</code>'
+       + '<button class="copy" type="button">نسخ</button></div>';
+}
+
+function card(t){
+  const m = t.concept ? {t:'شرح مفهوم', c:''} : (MOB[t.mob] || MOB.ok);
+  let h = '<article class="card'+(t.guide?' guide':'')+(t.concept?' concept':'')+'" data-name="'+esc((t.name+' '+t.ar+' '+t.what).toLowerCase())+'">';
+  h += '<div class="top"><span class="nm'+(t.guide?' nmar':'')+'">'+esc(t.name)+'</span>'
+     + '<span class="ar">'+esc(t.ar)+'</span>'
+     + '<span class="badge '+m.c+'">'+m.t+'</span></div>';
+  h += '<p class="what">'+esc(t.what)+'</p>';
+  if(t.concept){
+    h += '<div class="row"><span class="lbl"><b>إزاي بتوصل للموبايل</b></span><p class="plain">'+esc(t.reach)+'</p></div>';
+    h += '<div class="row"><span class="lbl"><b>الضحية بتشوف إيه</b></span><p class="plain">'+esc(t.sees)+'</p></div>';
+    h += '<div class="row"><span class="lbl"><b>الحماية</b></span><ul class="ul">'+t.protect.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    h += '</article>';
+    return h;
+  }
+  if(t.guide){
+    h += '<ul class="tips">'+t.bullets.map(b=>'<li><b>'+esc(b.h)+'</b>'+esc(b.d)+'</li>').join('')+'</ul>';
+    if(t.note) h += '<div class="note">'+esc(t.note)+'</div>';
+    h += '</article>';
+    return h;
+  }
+  h += '<div class="row"><span class="lbl"><b>التنزيل</b></span>'+codeBlock(t.install)+'</div>';
+  h += '<div class="row"><span class="lbl"><b>التشغيل</b></span>'+codeBlock(t.run)+'</div>';
+  h += '<div class="row"><span class="lbl"><b>أوامر الأساس</b></span><ul class="cmds">';
+  t.cmds.forEach(k=>{
+    h += '<li>'+codeBlock(k.c)+'<div class="d">'+esc(k.d)+'</div></li>';
+  });
+  h += '</ul></div>';
+  h += '<div class="lab"><b>معمل التجربة</b>'+esc(t.lab)+'</div>';
+  if(t.note) h += '<div class="note">'+esc(t.note)+'</div>';
+  h += '</article>';
+  return h;
+}
+
+function render(){
+  const app = document.getElementById('app');
+  let out = '';
+  CATS.forEach(c=>{
+    const list = TOOLS.filter(t=>t.cat===c.id);
+    out += '<section class="group" data-cat="'+c.id+'">'
+        +  '<h3>'+esc(c.name)+' <span class="cnt">'+list.length+' أدوات</span></h3>'
+        +  '<p class="gdesc">'+esc(c.desc)+'</p>'
+        +  '<div class="grid">'+list.map(card).join('')+'</div>'
+        +  '</section>';
+  });
+  app.innerHTML = out;
+
+  // chips
+  const chips = document.getElementById('chips');
+  chips.innerHTML = '<button class="chip on" data-cat="all" type="button">الكل <span class="c">'+TOOLS.length+'</span></button>'
+    + CATS.map(c=>'<button class="chip" data-cat="'+c.id+'" type="button">'+esc(c.name)
+        +' <span class="c">'+TOOLS.filter(t=>t.cat===c.id).length+'</span></button>').join('');
+}
+
+// copy
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.copy');
+  if(b){
+    const txt = b.parentElement.querySelector('code').innerText;
+    const done = ()=>{ b.textContent='تم النسخ'; b.classList.add('done');
+      setTimeout(()=>{ b.textContent='نسخ'; b.classList.remove('done'); }, 1400); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, ()=>{});
+    } else {
+      const r=document.createRange(); r.selectNodeContents(b.parentElement.querySelector('code'));
+      const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+      try{ document.execCommand('copy'); done(); }catch(_){}
+    }
+    return;
+  }
+  const chip = e.target.closest('.chip');
+  if(chip){
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===chip));
+    apply();
+  }
+});
+
+let activeCat = 'all';
+function apply(){
+  const q = (document.getElementById('q').value||'').trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.group').forEach(g=>{
+    const catOk = (activeCat==='all' || g.dataset.cat===activeCat);
+    let any = 0;
+    g.querySelectorAll('.card').forEach(c=>{
+      const ok = catOk && (!q || c.dataset.name.includes(q));
+      c.style.display = ok ? '' : 'none';
+      if(ok) any++;
+    });
+    g.style.display = any ? '' : 'none';
+    shown += any;
+  });
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+
+render();
+document.getElementById('q').addEventListener('input', apply);
+</script>
+</body>
+</html>
